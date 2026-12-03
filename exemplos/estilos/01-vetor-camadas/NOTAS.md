@@ -33,7 +33,7 @@
 
 ## Refazer
 ```bash
-cd ~/projetos/ciencia-ilustrada/exemplos/estilos/01-vetor-camadas
+cd ~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/01-vetor-camadas
 node prep/terra.mjs                                   # (só se trocar o mapa) gera assets/terra-aneis.js
 HF="node $HOME/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 $HF check --json && $HF snapshot --at 0.5,4,6.6,8,11 --no-end -o snaps

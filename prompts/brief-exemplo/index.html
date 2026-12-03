@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief Exemplo — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:2.5rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:.5rem auto;max-width:700px}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.25rem;margin:1.5rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.2rem}
+.wrap li{margin:.4rem 0}
+.wrap a{color:#697B93}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Brief Exemplo</h1><p>ARCKHÉ AI</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/prompts/">Prompts</a><a href="https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/docs/">Docs</a></div>
+<div class="wrap">
+<p>Salve como <code>exemplos/<id>/brief.yaml</code> e confira com <code>python3 ferramentas/validar_brief.py exemplos/<id>/brief.yaml</code>.</p>
+<pre>
+id: ceu-azul                       # nome da pasta: minúsculas, números e hífen
+pergunta: &quot;Por que o céu é azul?&quot;
+idioma: pt-BR                      # pt-BR · en · es
+duracao_s: 50                      # 20 a 180; a voz decide o valor final
+formato: &quot;16:9&quot;                    # &quot;16:9&quot; · &quot;9:16&quot; · &quot;ambos&quot;
+audio: voz                         # voz = narração + legenda · legenda = só legenda e música
+voz: nei                           # nome do arquivo .wav da sua voz (pasta de vozes do arckhevox)
+musica: tranquila                  # tranquila · nenhuma
+publico: &quot;professor de ciências do fundamental, 30+&quot;
+
+chamada:                           # vem antes do roteiro
+  publico_ja_sabe: nao
+  dor_ou_desejo: desejo
+  quem: &quot;você, que já ouviu &#x27;é o reflexo do mar&#x27; e desconfiou&quot;
+  nucleo: &quot;O céu é azul por causa do jeito que o ar espalha a luz do Sol. Vou mostrar isso com um feixe de luz.&quot;
+  por_que_importa: &quot;A resposta errada do mar ainda aparece em sala de aula.&quot;
+  metodo: null
+  formato: pergunta
+
+ancora: &quot;o Pipo olhando para cima, no quintal&quot;
+escala: [&quot;o quintal&quot;, &quot;a camada de ar&quot;, &quot;um raio de sol&quot;, &quot;as cores separadas&quot;]
+cta: &quot;grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada&quot;
+</pre>
+<p>Pedido para colar depois do brief:</p>
+<pre>
+Use o kit ciencia-ilustrada (leia SKILL.md e ESTILO.md). O brief está em exemplos/ceu-azul/brief.yaml.
+Faça o passo 2 (roteiro.json + storyboard.md) copiando a forma de exemplos/agua/ e PARE para eu aprovar.
+</pre>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/">arckhe-ciencia-ilustrada</a></div>
+</body>
+</html>

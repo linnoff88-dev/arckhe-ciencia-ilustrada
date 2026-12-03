@@ -16,7 +16,7 @@ aparece na tela e o que colar no Claude Code ou no Codex. Os exemplos usam o ví
 | Python 3 + numpy, scipy, pyyaml | `python3 -c "import numpy, scipy, yaml"` | `python3 -m pip install numpy scipy pyyaml` |
 | HyperFrames | `npx hyperframes --version` | baixa sozinho na 1ª vez |
 | Playwright + Chromium (só o teste de leitura) | `npx playwright --version` | `npm install -g playwright && npx playwright install chromium` |
-| Voz local (opcional) | inemavox com Chatterbox + Whisper e a sua voz em `.wav` | sem ela, faça só com legenda (`--sem-voz`) |
+| Voz local (opcional) | arckhevox com Chatterbox + Whisper e a sua voz em `.wav` | sem ela, faça só com legenda (`--sem-voz`) |
 
 Nada disso usa API paga nem chave.
 

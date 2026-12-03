@@ -45,7 +45,7 @@ Entrega: `amostra.mp4` (12,3 s, 1920×1080, 30 fps, H.264 yuv420p, sem áudio, 3
    - **7,9 s**: anel amarelo fecha sobre a bolinha de água doce, com 273/12.742 × 625 = 13,4 px antes do zoom
      (2,1% da Terra). O rótulo "água doce líquida · 273 km" + "menos de 1%" fica inteiro de 8,6 a 10,1 s.
    - **10,1–12,3 s**: fecho com o clipe 1 de volta, desfocado e lento: "Sua pergunta de ciência vira desenho animado ·
-     grátis no inema.club".
+     grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada".
    - "Fonte: USGS" fica no canto o tempo todo. Fonte do texto: Sora, com amarelo #FACC15 do DESIGN.md.
 5. **Render**: `npx hyperframes render --quality looks` atrás do `flock` + `systemd-run MemoryMax=12G timeout 1800`.
    - Leva 17–20 s por render (4 renders no total).
@@ -84,7 +84,7 @@ Tempo total: ~50 min, quase tudo esperando o Codex (k1 ~2 min, k2 ~6 min) e o Kl
 
 ## Comandos para refazer
 ```bash
-cd ~/projetos/ciencia-ilustrada/exemplos/estilos/04-hibrido-kling
+cd ~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/04-hibrido-kling
 # 1. quadros-chave (prompts completos no histórico; k2 com -i quadros-chave/k1-terra.png)
 printf '%s' "$PROMPT" | timeout 900 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox [-i quadros-chave/k1-terra.png] -
 # 2. Kling (custa crédito!)

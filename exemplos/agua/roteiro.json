@@ -6,7 +6,7 @@
   "intervalo_blocos": 0.55,
   "atraso": 0.6,
   "cauda": 3.0,
-  "dicionario": [["inema.club", "inema clube"]],
+  "dicionario": [["https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada", "arckhe clube"]],
   "blocos": [
     {"id": "capa", "cena": "capa", "frases": [
       {"id": "abre", "texto": "Quanta água existe na Terra?", "tela": "Quanta água existe na Terra?", "destaques": ["água"], "legenda": false},
@@ -35,7 +35,7 @@
     ]},
     {"id": "fecho", "cena": "fecho", "frases": [
       {"id": "fecho1", "texto": "É dela que sai a água do seu copo.", "tela": "É dela que sai a água do seu copo.", "destaques": ["copo"], "afirmacoes": ["A8"]},
-      {"id": "cta", "texto": "Faça vídeos assim com o kit grátis no inema.club.", "tela": "Faça vídeos assim com o kit grátis no inema.club.", "destaques": ["inema.club"]}
+      {"id": "cta", "texto": "Faça vídeos assim com o kit grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada.", "tela": "Faça vídeos assim com o kit grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada.", "destaques": ["https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada"]}
     ]}
   ]
 }

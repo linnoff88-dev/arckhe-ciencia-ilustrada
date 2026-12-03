@@ -51,7 +51,7 @@ parallax foi feito à mão no HyperFrames, com camadas separadas (2.5D por plano
 
 ## Refazer
 ```bash
-D=~/projetos/ciencia-ilustrada/exemplos/estilos/03-ilustracao-parallax; cd $D
+D=~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/03-ilustracao-parallax; cd $D
 # imagens (até 3 em paralelo; c-terra-seca depois de b-terra)
 for p in a-fundo b-terra d-agua; do timeout 900 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox - < prompts/$p.txt & done; wait
 timeout 900 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -i img/b-terra.png - < prompts/c-terra-seca.txt

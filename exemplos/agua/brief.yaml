@@ -9,7 +9,7 @@ voz: nei                 # nome da voz local (arquivo nei.wav na pasta de vozes)
 musica: tranquila        # tranquila · nenhuma
 publico: "criador de conteúdo e professor, 30+, curioso, sem formação em ciência"
 
-# Bloco CHAMADA (regra INEMA): vem antes do roteiro
+# Bloco CHAMADA (regra ARCKHÉ AI): vem antes do roteiro
 chamada:
   publico_ja_sabe: nao
   dor_ou_desejo: desejo
@@ -22,4 +22,4 @@ chamada:
 # Âncora de escala: o objeto conhecido que fica na tela enquanto a câmera se afasta
 ancora: "o copo d'água do mascote"
 escala: ["copo", "casa", "cidade", "oceanos", "toda a água numa esfera", "a água doce e líquida"]
-cta: "grátis no inema.club"
+cta: "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada"

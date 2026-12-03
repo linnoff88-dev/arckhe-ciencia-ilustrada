@@ -57,7 +57,7 @@ não SwiftShader). Não precisei de fallback. Se um dia a GPU não estiver dispo
 
 ## Refazer
 ```bash
-cd ~/projetos/ciencia-ilustrada/exemplos/estilos/02-globo-3d
+cd ~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/02-globo-3d
 HF="node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 $HF check --json                                  # contrato
 $HF snapshot --at 1,4,5.9,7.8,9,11.5 --no-end     # quadros de conferência

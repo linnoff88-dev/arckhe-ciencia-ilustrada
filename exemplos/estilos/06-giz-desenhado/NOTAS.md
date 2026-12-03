@@ -44,7 +44,7 @@ Nenhuma imagem gerada, nenhuma API, nenhum modelo. Custo: 0 créditos.
 
 ## Refazer
 ```bash
-cd ~/projetos/ciencia-ilustrada/exemplos/estilos/06-giz-desenhado
+cd ~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/06-giz-desenhado
 H=~/.claude/skills/hyperframes/scripts/plugin-cli.mjs
 node $H check --json
 node $H snapshot --at 1.2,3.2,5,6.3,8.9,11.9 --no-end

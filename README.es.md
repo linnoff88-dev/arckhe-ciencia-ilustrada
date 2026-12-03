@@ -1,10 +1,10 @@
 # Ciencia ilustrada
 
-[![Ciencia ilustrada](guia/assets/banner-es.jpg)](https://inematds.github.io/ciencia-ilustrada/guia/es/)
+[![Ciencia ilustrada](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-📖 **Guía (landing + cómo empezar): https://inematds.github.io/ciencia-ilustrada/guia/es/**
+📖 **Guía (landing + cómo empezar): https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/es/**
 
 ## Qué es
 
@@ -80,10 +80,10 @@ bash testar.sh          # = python3 -m unittest discover -s tests -v
 ## Requisitos
 
 Node.js 22+, ffmpeg, Python 3 con `numpy`, `scipy` y `pyyaml`. HyperFrames se descarga solo en el primer `npx hyperframes`.
-Voz (opcional): inemavox con Chatterbox y Whisper ejecutándose en local y un archivo `.wav` de tu
+Voz (opcional): arckhevox con Chatterbox y Whisper ejecutándose en local y un archivo `.wav` de tu
 voz (`VC_VOZ=/caminho/voz.wav`). Sin voz, el video sale solo con subtítulos y música (`montar.py --sem-voz`).
 
 ## Licencia
 
 MIT (`LICENSE`). Fuentes Sora y Fredoka: SIL OFL 1.1. GSAP: licencia estándar gratuita de GreenSock.
-Material gratis en **inema.club**.
+Material gratis en **https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada**.

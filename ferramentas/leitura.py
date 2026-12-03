@@ -1,7 +1,7 @@
 """Tempo mínimo de leitura de um texto na tela (a mesma regra do checar-leitura.mjs).
 
 precisa(texto) = máx(MIN, PAD + palavras × POR_PALAVRA, PAD + letras ÷ CPS)
-Padrão INEMA: POR_PALAVRA 0,3 s · PAD 1,0 s · MIN 1,5 s · CPS 15 letras/s.
+Padrão ARCKHÉ AI: POR_PALAVRA 0,3 s · PAD 1,0 s · MIN 1,5 s · CPS 15 letras/s.
 
 Também monta o relógio de um vídeo SEM voz (só legenda): cada frase fica na tela o tempo de ser lida.
 Uso:  python3 ferramentas/leitura.py "Os oceanos guardam cerca de 96,5% de toda a água."

@@ -32,5 +32,5 @@ command -v ffmpeg >/dev/null || { echo "  ✗ falta ffmpeg"; falta=1; }
 python3 -c "import numpy, scipy, yaml" 2>/dev/null || { echo "  ✗ falta numpy/scipy/pyyaml (música e brief): python3 -m pip install numpy scipy pyyaml"; falta=1; }
 [ "$falta" = 0 ] && echo "  ✓ Node, ffmpeg e Python prontos"
 echo "  · HyperFrames: baixa sozinho no 1º 'npx hyperframes' (precisa de internet uma vez)."
-echo "  · Voz local (opcional): inemavox com Chatterbox + Whisper. Sem ela, use montar.py --sem-voz (só legenda)."
+echo "  · Voz local (opcional): arckhevox com Chatterbox + Whisper. Sem ela, use montar.py --sem-voz (só legenda)."
 echo "  · Teste: bash testar.sh   ·   Primeiro vídeo: cole prompts/guia-de-estilo.md numa sessão."

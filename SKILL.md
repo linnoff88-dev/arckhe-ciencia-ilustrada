@@ -64,8 +64,8 @@ Copie `exemplos/agua/index.html` e troque o conteúdo. Estrutura:
 - Causa antes de consequência: o que provoca aparece/move primeiro, o resultado depois.
 - Texto: rótulo curto perto do objeto; legenda separada dos rótulos; todo texto passa no `checar-leitura.mjs`;
   todo quadro de estilo é olhado a 400 px de largura.
-- Fecho: "grátis no inema.club" (sem pedir comentário, palavra ou link). Nunca a palavra "morte".
-- Voz só local (inemavox Chatterbox + Whisper). Música feita em código ou trilha local com licença. Nenhuma API, nenhuma chave.
+- Fecho: "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada" (sem pedir comentário, palavra ou link). Nunca a palavra "morte".
+- Voz só local (arckhevox Chatterbox + Whisper). Música feita em código ou trilha local com licença. Nenhuma API, nenhuma chave.
 - Não instale modelo, torch, whisper nem imagem docker: se faltar algo da voz, pare essa parte e use `--sem-voz`.
 - Material de terceiros: estilo, mascote, paleta, texto e composições são próprios do kit. Não copie paleta, personagem,
   tema ou texto de canal, curso ou comunidade de outra pessoa.

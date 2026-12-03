@@ -13,7 +13,7 @@
   em papel kraft), voam como fitas e viram a bola de papel azul amassado (facetas com luz do alto à esquerda,
   "respira" a cada 2 quadros). Gelo também encolhe e voa. Câmera mergulha 5× na bola; a bolinha doce entra
   com "carimbo" de 3 quadros e anel tracejado amarelo. Etiquetas de papel com fita adesiva e barbante.
-  Fecho em cartão amarelo #FACC15 com tira preta "grátis no inema.club". Vinheta + oscilação de exposição.
+  Fecho em cartão amarelo #FACC15 com tira preta "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada". Vinheta + oscilação de exposição.
 - Escala real: R Terra 330 → água 35,87 (10,9%) → doce 7,07 (2,1%). Números só os do brief.
 
 ## Render
@@ -37,7 +37,7 @@
 
 ## Refazer
 ```bash
-cd ~/projetos/ciencia-ilustrada/exemplos/estilos/05-papel-recortado
+cd ~/projetos/arckhe-ciencia-ilustrada/exemplos/estilos/05-papel-recortado
 H=~/.claude/skills/hyperframes/scripts/plugin-cli.mjs
 node $H check --json
 flock ~/.cache/ci-estilos-render.lock systemd-run --user --scope -q -p MemoryMax=12G timeout 1800 \

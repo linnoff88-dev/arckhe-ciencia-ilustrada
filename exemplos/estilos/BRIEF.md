@@ -8,7 +8,7 @@ biscoito). Pediu "faça um de cada como exemplos". Cada estilo vira UMA amostra 
 1. Abre na Terra inteira (rótulo "Terra · 12.742 km").
 2. Toda a água do planeta "sai" e se junta numa esfera azul ao lado (rótulo "toda a água · 1.385 km").
 3. Dentro dela aparece uma bolinha minúscula: "água doce líquida · 273 km — menos de 1%".
-4. Fecho curto: "Sua pergunta de ciência vira desenho animado · grátis no inema.club".
+4. Fecho curto: "Sua pergunta de ciência vira desenho animado · grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada".
 Fonte no canto: "Fonte: USGS". Esses números são os únicos permitidos (vêm de `exemplos/agua/afirmacoes-e-fontes.md`).
 Tamanhos relativos corretos: esfera de água = 1.385/12.742 ≈ 10,9% do diâmetro da Terra; doce = 273/12.742 ≈ 2,1%.
 
@@ -18,7 +18,7 @@ profundidade, luz, textura, movimento secundário (nuvem, água ondulando, part�
 com motivo. Para estes testes as proibições "sem brilho / sem degradê" do ESTILO.md NÃO valem — o estilo é livre.
 Valem: texto legível (≥ 32 px), números certos, sem logo de terceiros (NASA, USGS só como texto da fonte),
 sem a palavra "morte", tipografia Sora/Fredoka do kit (em `exemplos/agua/componentes/fontes/`) ou outra livre.
-Ler `~/projetos/inema-design/DESIGN.md` (amarelo #FACC15, preto #0c0c10).
+Ler `~/projetos/arckhe-design/DESIGN.md` (amarelo #FACC15, preto #0a0a14).
 
 ## Entrega (cada estilo na sua pasta `exemplos/estilos/<NN-nome>/`)
 - `amostra.mp4` (H.264, yuv420p, ≤ 15 MB) · `quadros.jpg` (folha 3×2 de 6 quadros, 480 px cada)

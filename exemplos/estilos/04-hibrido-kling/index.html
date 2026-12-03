@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
 <title>Água da Terra · híbrido Kling</title>
@@ -8,7 +9,7 @@
 <style>
 @font-face { font-family: "Sora"; src: url("assets/Sora.ttf") format("truetype"); font-weight: 100 800; }
 @font-face { font-family: "Fredoka"; src: url("assets/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-:root { --amarelo: #FACC15; --preto: #0c0c10; --texto: #f4f1e6; --agua: #38bdf8; --agua-clara: #a5f3fc; }
+:root { --amarelo: #6C67BD; --preto: #0a0a14; --texto: #f4f1e6; --agua: #697B93; --agua-clara: #a5f3fc; }
 html, body { margin: 0; background: #000; }
 #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020308; font-family: "Sora", sans-serif; color: var(--texto); }
 .cheio { position: absolute; inset: 0; width: 1920px; height: 1080px; }
@@ -48,7 +49,7 @@ svg.cheio { overflow: visible; }
         <radialGradient id="g-agua" cx="38%" cy="34%" r="70%">
           <stop offset="0%" stop-color="#e0fbff" />
           <stop offset="22%" stop-color="#7dd3fc" />
-          <stop offset="62%" stop-color="#0284c7" />
+          <stop offset="62%" stop-color="#697B93" />
           <stop offset="100%" stop-color="#0c2a4a" />
         </radialGradient>
         <radialGradient id="g-doce" cx="40%" cy="35%" r="70%">
@@ -64,8 +65,8 @@ svg.cheio { overflow: visible; }
       </defs>
       <!-- régua da Terra -->
       <g id="regua-terra" opacity="0">
-        <line id="regua-linha" x1="0" y1="0" x2="0" y2="0" stroke="#FACC15" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        <circle id="regua-a" r="6" fill="#FACC15" /><circle id="regua-b" r="6" fill="#FACC15" />
+        <line id="regua-linha" x1="0" y1="0" x2="0" y2="0" stroke="#6C67BD" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <circle id="regua-a" r="6" fill="#6C67BD" /><circle id="regua-b" r="6" fill="#6C67BD" />
       </g>
       <!-- esfera de água em código (tamanho exato) -->
       <g id="esfera" opacity="0">
@@ -77,7 +78,7 @@ svg.cheio { overflow: visible; }
       </g>
       <!-- água doce: bolinha dentro -->
       <g id="doce" opacity="0">
-        <circle id="doce-anel" r="12" fill="none" stroke="#FACC15" stroke-width="3" vector-effect="non-scaling-stroke" />
+        <circle id="doce-anel" r="12" fill="none" stroke="#6C67BD" stroke-width="3" vector-effect="non-scaling-stroke" />
         <circle id="doce-corpo" r="6.7" fill="url(#g-doce)" />
       </g>
       <g id="particulas"></g>
@@ -97,7 +98,7 @@ svg.cheio { overflow: visible; }
 
   <div id="fecho">
     <h2>Sua pergunta de ciência<br>vira <span>desenho animado</span></h2>
-    <p>grátis no inema.club</p>
+    <p>grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada</p>
   </div>
 
   <div id="fonte">Fonte: USGS</div>

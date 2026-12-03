@@ -9,7 +9,7 @@ idioma: pt-BR                      # pt-BR · en · es
 duracao_s: 50                      # 20 a 180; a voz decide o valor final
 formato: "16:9"                    # "16:9" · "9:16" · "ambos"
 audio: voz                         # voz = narração + legenda · legenda = só legenda e música
-voz: nei                           # nome do arquivo .wav da sua voz (pasta de vozes do inemavox)
+voz: nei                           # nome do arquivo .wav da sua voz (pasta de vozes do arckhevox)
 musica: tranquila                  # tranquila · nenhuma
 publico: "professor de ciências do fundamental, 30+"
 
@@ -24,7 +24,7 @@ chamada:                           # vem antes do roteiro
 
 ancora: "o Pipo olhando para cima, no quintal"
 escala: ["o quintal", "a camada de ar", "um raio de sol", "as cores separadas"]
-cta: "grátis no inema.club"
+cta: "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada"
 ```
 
 Pedido para colar depois do brief:

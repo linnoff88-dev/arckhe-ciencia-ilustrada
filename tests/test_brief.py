@@ -51,11 +51,11 @@ class TestBrief(unittest.TestCase):
         del b["chamada"]["nucleo"]
         self.assertTrue(any("chamada.nucleo" in e for e in validar(b)))
 
-    def test_cta_sem_inema(self):
+    def test_cta_sem_arckhe(self):
         self.assertTrue(any("cta" in e for e in self.mudar(cta="assine o canal")))
 
     def test_cta_pedindo_comentario(self):
-        self.assertTrue(any("comentário" in e for e in self.mudar(cta="comente AGUA e grátis no inema.club")))
+        self.assertTrue(any("comentário" in e for e in self.mudar(cta="comente AGUA e grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada")))
 
     def test_palavra_proibida(self):
         self.assertTrue(any("morte" in e for e in self.mudar(publico="quem pensa na morte das estrelas")))

@@ -22,7 +22,7 @@ Regras de conteúdo:
 - Todo número com fonte confiável (órgão oficial, universidade, artigo) em afirmacoes-e-fontes.md.
   Conta sua = CÁLCULO com a conta escrita. Se não achar fonte, deixe o número de fora. Nunca invente.
 - A primeira frase é a pergunta ou a dor/desejo de quem assiste, em "você". Sem "Imagine…" nem "Neste vídeo…".
-- Fecho: "grátis no inema.club". Não peça comentário, palavra nem link.
+- Fecho: "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada". Não peça comentário, palavra nem link.
 
 Processo (pare em cada portão e me mostre):
 1. brief.yaml → rode ferramentas/validar_brief.py.

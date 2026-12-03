@@ -51,8 +51,8 @@ def validar(b):
             if ch.get("dor_ou_desejo") not in (None, "dor", "desejo"):
                 erros.append("'chamada.dor_ou_desejo' é 'dor' ou 'desejo'")
     cta = str(b.get("cta", ""))
-    if cta and "inema.club" not in cta.lower():
-        erros.append("o 'cta' termina em 'grátis no inema.club'")
+    if cta and "https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada" not in cta.lower():
+        erros.append("o 'cta' termina em 'grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada'")
     for rx in PEDIDO_PROIBIDO:
         if re.search(rx, cta, re.I):
             erros.append("o 'cta' não pede comentário, palavra nem link")

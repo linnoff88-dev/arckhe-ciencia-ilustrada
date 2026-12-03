@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
 <title>Papel recortado · toda a água da Terra</title>
@@ -21,7 +22,7 @@ html, body { margin: 0; background: var(--fundo); }
 <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
   <canvas id="tela" width="1920" height="1080" data-layout-allow-occlusion></canvas>
   <span class="pre" style="font-family:Fredoka;font-weight:700">Terra</span>
-  <span class="pre" style="font-family:Sora;font-weight:800">inema</span>
+  <span class="pre" style="font-family:Sora;font-weight:800">arckhe</span>
 </div>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
@@ -125,7 +126,7 @@ const SOMBRA_TERM = contorno(43, 120, .01, .02);
 const AZUIS = ['#1d5bb5', '#2a7bd8', '#2266c2', '#3b8de2', '#1a52a6', '#2f80da', '#2470cc', '#4596e6', '#1e5fb9'];
 const NF = AZUIS.length;
 // estrelas de papel
-const ESTRELAS = (() => { const r = mulberry(7); const a = []; for (let i = 0; i < 64; i++) a.push({ x: r() * 2600 - 340, y: r() * 1500 - 210, s: 6 + r() * r() * 18, rot: r() * 6, cor: r() < .25 ? '#FACC15' : (r() < .5 ? '#f3ead6' : '#d9e6f2'), prof: .08 + r() * .22, pisca: r() * 6 }); return a; })();
+const ESTRELAS = (() => { const r = mulberry(7); const a = []; for (let i = 0; i < 64; i++) a.push({ x: r() * 2600 - 340, y: r() * 1500 - 210, s: 6 + r() * r() * 18, rot: r() * 6, cor: r() < .25 ? '#6C67BD' : (r() < .5 ? '#f3ead6' : '#d9e6f2'), prof: .08 + r() * .22, pisca: r() * 6 }); return a; })();
 const NEBULA = [0, 1, 2].map(i => ({ pts: contorno(60 + i, 140, .25, .03), x: [-200, 700, 1500][i], y: [250, 900, 120][i], sx: [700, 900, 600][i], sy: [160, 140, 120][i], rot: [-.25, .15, -.1][i], cor: ['#17203a', '#1a1d3d', '#152542'][i] }));
 // bola de água amassada: vértices em anéis
 const BOLA = (() => { const r = mulberry(91); const an = [0, .38, .72, 1]; const set = 13; const v = [];
@@ -326,7 +327,7 @@ function doce(t, f) {
   const x = S.x + D.dx + tr.x / CAM.s * .5, y = S.y + D.dy + tr.y / CAM.s * .5, r = D.R * esc;
   // anel tracejado de papel ao redor (para achar a bolinha)
   ctx.save(); ctx.translate(x, y); ctx.rotate(t * .8);
-  ctx.setLineDash([r * .35, r * .25]); ctx.lineWidth = r * .16; ctx.strokeStyle = '#FACC15';
+  ctx.setLineDash([r * .35, r * .25]); ctx.lineWidth = r * .16; ctx.strokeStyle = '#6C67BD';
   ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 8; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 6;
   ctx.beginPath(); ctx.arc(0, 0, r * 1.75, 0, 6.283); ctx.stroke(); ctx.restore();
   caminho(CIRC, x, y, r, r); papel('#9fe3ff', 1.1, PAT, .8); borda('rgba(255,255,255,.7)', r * .06);
@@ -366,7 +367,7 @@ function etiqueta(id, linhas, x, y, rot, t, t0, t1, opts = {}) {
   ctx.closePath(); ctx.fillStyle = 'rgba(245,236,200,.62)'; ctx.fill(); ctx.restore();
   // texto
   let yy = -lh / 2 + pad * .2;
-  linhas.forEach(l => { ctx.font = l.f; ctx.fillStyle = l.c || '#0c0c10'; ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillText(l.t, 0, yy + (l.dy || 0)); yy += l.h; });
+  linhas.forEach(l => { ctx.font = l.f; ctx.fillStyle = l.c || '#0a0a14'; ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillText(l.t, 0, yy + (l.dy || 0)); yy += l.h; });
   return { w: w * esc, h: h * esc };
 }
 // barbante de papel ligando etiqueta ao alvo
@@ -377,7 +378,7 @@ function barbante(x0, y0, x1, y1, t, t0, t1) {
   const xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), mx = (x0 + xe) / 2 + (hash(9, fq) - .5) * 3, my = (y0 + ye) / 2 + 40;
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 6;
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, xe, ye); ctx.strokeStyle = '#f3ead6'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(xe, ye, 9, 0, 6.283); ctx.fillStyle = '#FACC15'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(xe, ye, 9, 0, 6.283); ctx.fillStyle = '#6C67BD'; ctx.fill(); ctx.restore();
 }
 
 // ── fecho: cartão amarelo de papel ──
@@ -394,8 +395,8 @@ function fecho(t, f) {
     if (u < .25) { px = -w / 2 + w * u / .25; py = -h / 2 + j; } else if (u < .5) { px = w / 2 + j; py = -h / 2 + h * (u - .25) / .25; }
     else if (u < .75) { px = w / 2 - w * (u - .5) / .25; py = h / 2 + j; } else { px = -w / 2 + j; py = h / 2 - h * (u - .75) / .25; }
     ctx[k ? 'lineTo' : 'moveTo'](px, py); }
-  ctx.closePath(); papel('#FACC15', 1.5, PAT, .8);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#0c0c10';
+  ctx.closePath(); papel('#6C67BD', 1.5, PAT, .8);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#0a0a14';
   ctx.font = '700 66px Fredoka'; ctx.fillText('Sua pergunta de ciência', 0, -78);
   ctx.fillText('vira desenho animado', 0, 0);
   // tira preta colada com o CTA
@@ -405,8 +406,8 @@ function fecho(t, f) {
     ctx.beginPath(); const bw = 640, bh = 76; ctx.moveTo(-bw / 2, -bh / 2);
     for (let k = 0; k <= 10; k++) ctx.lineTo(-bw / 2 + bw * k / 10, -bh / 2 + (hash(950, k) - .5) * 5);
     ctx.lineTo(bw / 2 + 4, bh / 2); for (let k = 10; k >= 0; k--) ctx.lineTo(-bw / 2 + bw * k / 10, bh / 2 + (hash(960, k) - .5) * 5);
-    ctx.closePath(); papel('#0c0c10', .8, PAT, .5);
-    ctx.font = '800 48px Sora'; ctx.fillStyle = '#FACC15'; ctx.fillText('grátis no inema.club', 0, 3); ctx.restore();
+    ctx.closePath(); papel('#0a0a14', .8, PAT, .5);
+    ctx.font = '800 48px Sora'; ctx.fillStyle = '#6C67BD'; ctx.fillText('grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada', 0, 3); ctx.restore();
   }
 }
 
@@ -444,7 +445,7 @@ function renderAt(tReal) {
   const dT = tela({ x: S.x + D.dx + D.R * 1.4, y: S.y + D.dy });
   const tagD = { x: Math.min(dT.x + 400, 1580), y: dT.y - 110 };
   barbante(tagD.x - 220, tagD.y + 50, dT.x, dT.y, t, 8.45, null);
-  etiqueta(3, [{ t: 'água doce líquida', f: '700 50px Fredoka', h: 58 }, { t: '273 km', f: '700 44px Fredoka', h: 52, c: '#1d5bb5' }, { t: 'menos de 1%', f: '800 40px Sora', h: 48, c: '#0c0c10' }], tagD.x, tagD.y, -.03, t, 8.45, null);
+  etiqueta(3, [{ t: 'água doce líquida', f: '700 50px Fredoka', h: 58 }, { t: '273 km', f: '700 44px Fredoka', h: 52, c: '#1d5bb5' }, { t: 'menos de 1%', f: '800 40px Sora', h: 48, c: '#0a0a14' }], tagD.x, tagD.y, -.03, t, 8.45, null);
   fecho(t, f);
   etiqueta(9, [{ t: 'Fonte: USGS', f: '700 32px Fredoka', h: 38 }], 175, 1020, .02, t, .3, null, { pad: 20 });
   luz(f);

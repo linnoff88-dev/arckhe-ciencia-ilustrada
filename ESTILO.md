@@ -23,7 +23,7 @@ um espaço ardósia (nunca preto puro). Sem brilho, sem neon, sem degradê chama
 | Espaço (só cenas de planeta) | `--espaco` / `--espaco-2` | `#1F2B36` / `#2C3B47` |
 | Pipo | `--pipo` / `--pipo-2` / `--pipo-barriga` | `#9BD04B` / `#6FA52E` / `#D7EFA9` |
 | Texto | `--tinta` / `--tinta-2` | `#20303A` / `#4A5E6A` |
-| Acento (marca INEMA) | `--acento` | `#FACC15` — em fundo claro só como **preenchimento** (marca-texto, botão); letra amarela só em fundo escuro |
+| Acento (marca ARCKHÉ AI) | `--acento` | `#FACC15` — em fundo claro só como **preenchimento** (marca-texto, botão); letra amarela só em fundo escuro |
 
 Regras: cor só por token (nada de hex solto no SVG; `CI.cor('--token')` para tween de cor). Informação nunca só pela cor:
 sempre um rótulo junto. Uma cor quente de destaque por quadro (o amarelo), no número principal.

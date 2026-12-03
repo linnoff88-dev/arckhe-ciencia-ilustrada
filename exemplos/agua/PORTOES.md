@@ -6,7 +6,7 @@ Neste exemplo não havia uma pessoa nos portões: quem construiu o kit julgou ca
 ## Portão 1 — roteiro + storyboard (29/11/2026)
 - Arquivos: `roteiro.json` (7 blocos, 15 frases, 141 palavras), `storyboard.md` (7 cenas).
 - Conferido: a 1ª frase é a pergunta do título (formato `pergunta` do bloco CHAMADA); sem "Imagine…/Neste vídeo…";
-  todo número da fala tem algarismo no campo `tela` e um id de afirmação; CTA "grátis no inema.club", sem pedir comentário;
+  todo número da fala tem algarismo no campo `tela` e um id de afirmação; CTA "grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada", sem pedir comentário;
   a câmera só se afasta (copo → casa → cidade → planeta → esfera), sem aproximar a mesma imagem.
 - Ajuste antes de aprovar: a capa e a cena do copo passaram a ter o MESMO enquadramento (antes a cena do copo seria um
   close, o que exigiria aproximar a câmera depois da capa).

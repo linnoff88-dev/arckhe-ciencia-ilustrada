@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
 <title>Toda a água da Terra</title>
@@ -15,12 +16,12 @@ html, body { margin: 0; background: #05070f; }
 .rot { position: absolute; left: 0; top: 0; will-change: transform; }
 .rot .in { opacity: 0; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); white-space: nowrap; }
 .rot .t1 { font-weight: 700; font-size: 60px; letter-spacing: -0.5px; line-height: 1.05; }
-.rot .t2 { font-weight: 600; font-size: 46px; color: #FACC15; line-height: 1.15; }
+.rot .t2 { font-weight: 600; font-size: 46px; color: #6C67BD; line-height: 1.15; }
 .rot .t3 { font-weight: 500; font-size: 36px; color: #dfe9f2; line-height: 1.2; }
 #fecho { position: absolute; left: 960px; top: 340px; width: 920px; }
 #fecho .linha { font-weight: 700; font-size: 64px; line-height: 1.12; letter-spacing: -1px; }
 #fecho .linha span, #fecho .cta span { display: inline-block; opacity: 0; }
-#fecho .cta { margin-top: 30px; font-weight: 700; font-size: 56px; color: #FACC15; }
+#fecho .cta { margin-top: 30px; font-weight: 700; font-size: 56px; color: #6C67BD; }
 #fecho .linha, #fecho .cta { text-shadow: 0 3px 24px rgba(0,0,0,.8); }
 #fonte { position: absolute; left: 64px; bottom: 44px; font-size: 32px; font-weight: 500; color: rgba(244,241,230,.78); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
 </style>
@@ -36,7 +37,7 @@ html, body { margin: 0; background: #05070f; }
   <div id="fecho">
     <div class="linha"><span>Sua</span> <span>pergunta</span> <span>de</span> <span>ciência</span></div>
     <div class="linha"><span>vira</span> <span>desenho</span> <span>animado</span></div>
-    <div class="cta"><span>grátis</span> <span>no</span> <span>inema.club</span></div>
+    <div class="cta"><span>grátis</span> <span>no</span> <span>https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada</span></div>
   </div>
   <div id="fonte">Fonte: USGS</div>
 </div>
@@ -323,7 +324,7 @@ function leader(x0, y0, x1, y1, k) {
   const p = eout(k);
   ctx.save(); ctx.globalAlpha = .85 * k; ctx.strokeStyle = '#f4f1e6'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); ctx.stroke();
-  ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(x1, y1, 6 * p, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#6C67BD'; ctx.beginPath(); ctx.arc(x1, y1, 6 * p, 0, 6.2832); ctx.fill();
   ctx.restore();
 }
 

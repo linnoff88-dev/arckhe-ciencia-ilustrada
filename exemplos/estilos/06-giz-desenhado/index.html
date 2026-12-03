@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
 <title>Giz na lousa</title>
@@ -10,9 +11,9 @@
 @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
 :root {
   --lousa: #1d2a24; --lousa-2: #26362e; --giz: #f2efe4; --giz-azul: #8ccfff; --giz-azul-2: #5fa8e6;
-  --giz-verde: #a8e0a0; --giz-bege: #e9d6a8; --giz-amarelo: #FACC15; --giz-rosa: #f4a6a6;
+  --giz-verde: #a8e0a0; --giz-bege: #e9d6a8; --giz-amarelo: #6C67BD; --giz-rosa: #f4a6a6;
 }
-html, body { margin: 0; background: #0c0c10; }
+html, body { margin: 0; background: #0a0a14; }
 #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--lousa); }
 #root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 .mao { font-family: "Caveat", cursive; font-weight: 700; }
@@ -206,24 +207,24 @@ html, body { margin: 0; background: #0c0c10; }
       <g id="doce" filter="url(#gizfino)">
         <circle id="doce-bola" cx="1391" cy="510" r="6.86" fill="url(#h-agua-doce)" opacity="0" />
         <circle id="doce-contorno" class="traco desenha" cx="1391" cy="510" r="6.86" stroke="#ffffff" stroke-width="0.9" transform="rotate(-90 1391 510)" />
-        <circle id="doce-laco" class="traco desenha" cx="1391" cy="510" r="11.5" stroke="#FACC15" stroke-width="1.1" transform="rotate(-120 1391 510)" stroke-dasharray="1 0" />
+        <circle id="doce-laco" class="traco desenha" cx="1391" cy="510" r="11.5" stroke="#6C67BD" stroke-width="1.1" transform="rotate(-120 1391 510)" stroke-dasharray="1 0" />
         <g id="cota-doce" class="traco" stroke-width="0.6" stroke="#f2efe4">
           <path class="desenha" d="M1384.14 525 L 1397.86 525" />
           <path class="desenha" d="M1384.14 522.5 L 1384.14 527.5 M1397.86 522.5 L 1397.86 527.5" />
         </g>
-        <path id="seta-doce" class="traco desenha" d="M1431 497 C 1420 496 1410 499 1403 505" stroke="#FACC15" stroke-width="1.1" />
-        <path id="seta-doce-ponta" class="traco desenha" d="M1404.5 500.5 L 1402.5 505.5 L 1407.8 505.6" stroke="#FACC15" stroke-width="1.1" />
+        <path id="seta-doce" class="traco desenha" d="M1431 497 C 1420 496 1410 499 1403 505" stroke="#6C67BD" stroke-width="1.1" />
+        <path id="seta-doce-ponta" class="traco desenha" d="M1404.5 500.5 L 1402.5 505.5 L 1407.8 505.6" stroke="#6C67BD" stroke-width="1.1" />
         <text id="t-doce" class="mao escreve" x="1434" y="497" font-size="10.5">água doce líquida · 273 km</text>
-        <text id="t-doce-2" class="mao escreve" x="1434" y="512" font-size="12.5" fill="#FACC15">menos de 1%</text>
-        <path id="sub-doce" class="traco desenha" d="M1434 515.5 C 1450 514 1468 516 1488 514.5" stroke="#FACC15" stroke-width="0.9" />
+        <text id="t-doce-2" class="mao escreve" x="1434" y="512" font-size="12.5" fill="#6C67BD">menos de 1%</text>
+        <path id="sub-doce" class="traco desenha" d="M1434 515.5 C 1450 514 1468 516 1488 514.5" stroke="#6C67BD" stroke-width="0.9" />
       </g>
 
       <!-- ── FECHO (mais abaixo na mesma lousa) ── -->
       <g id="fecho" filter="url(#giz)">
         <text id="f1" class="mao escreve" x="960" y="1835" font-size="96" text-anchor="middle">Sua pergunta de ciência</text>
         <text id="f2" class="mao escreve" x="960" y="1945" font-size="96" text-anchor="middle">vira desenho animado</text>
-        <text id="f3" class="mao escreve" x="960" y="2070" font-size="84" text-anchor="middle" fill="#FACC15">grátis no inema.club</text>
-        <path id="f-sub" class="traco desenha" d="M640 2092 C 800 2084 1050 2098 1282 2086" stroke="#FACC15" stroke-width="6" />
+        <text id="f3" class="mao escreve" x="960" y="2070" font-size="84" text-anchor="middle" fill="#6C67BD">grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada</text>
+        <path id="f-sub" class="traco desenha" d="M640 2092 C 800 2084 1050 2098 1282 2086" stroke="#6C67BD" stroke-width="6" />
         <!-- rabisco: Terra pequena e a gota -->
         <circle id="f-terra-mar" cx="420" cy="1890" r="68" fill="url(#h-azul)" opacity="0" />
         <path id="f-terra-c" d="M385 1850 C 410 1835 440 1850 435 1875 C 430 1900 400 1910 385 1890 C 372 1875 370 1858 385 1850 Z M440 1915 C 460 1905 478 1925 468 1945 C 458 1960 438 1950 440 1915 Z" fill="url(#h-verde)" opacity="0" />
