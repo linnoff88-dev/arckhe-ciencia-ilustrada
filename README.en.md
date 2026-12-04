@@ -1,6 +1,6 @@
 # Illustrated science
 
-[![Illustrated science](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/en/)
+[![Illustrated science](https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/)](https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

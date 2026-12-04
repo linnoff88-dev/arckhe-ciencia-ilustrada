@@ -1,109 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<title>Água da Terra · híbrido Kling</title>
-<script src="assets/gsap.min.js"></script>
-<style>
-@font-face { font-family: "Sora"; src: url("assets/Sora.ttf") format("truetype"); font-weight: 100 800; }
-@font-face { font-family: "Fredoka"; src: url("assets/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-:root { --amarelo: #6C67BD; --preto: #0a0a14; --texto: #f4f1e6; --agua: #697B93; --agua-clara: #a5f3fc; }
-html, body { margin: 0; background: #000; }
-#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020308; font-family: "Sora", sans-serif; color: var(--texto); }
-.cheio { position: absolute; inset: 0; width: 1920px; height: 1080px; }
-#cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
-video.cheio { object-fit: cover; }
-svg.cheio { overflow: visible; }
-.rotulo { position: absolute; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0,0,0,.85); white-space: nowrap; opacity: 0; }
-.rotulo small { display: block; font-weight: 400; font-size: 32px; color: rgba(244,241,230,.82); margin-top: 8px; letter-spacing: 0; }
-.rotulo b { color: var(--amarelo); font-weight: 800; }
-.chip { display: inline-block; font-size: 32px; font-weight: 700; color: var(--preto); background: var(--amarelo); padding: 6px 18px 8px; border-radius: 999px; margin-top: 14px; }
-#fonte { position: absolute; right: 44px; bottom: 30px; font-size: 32px; color: rgba(244,241,230,.78); text-shadow: 0 2px 10px #000; opacity: 0; }
-#vinheta { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 45% 50%, transparent 55%, rgba(0,0,0,.65) 100%); }
-#grao { position: absolute; inset: -20px; pointer-events: none; opacity: .07; mix-blend-mode: overlay; }
-#fecho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
-#fecho h2 { font-size: 76px; line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.02em; max-width: 1400px; text-shadow: 0 4px 30px rgba(0,0,0,.9); }
-#fecho h2 span { color: var(--amarelo); }
-#fecho p { margin: 34px 0 0; font-size: 44px; font-weight: 700; color: var(--preto); background: var(--amarelo); padding: 12px 34px 16px; border-radius: 999px; }
-#fecho-fundo { opacity: 0; }
-</style>
-</head>
-<body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="12.3" data-width="1920" data-height="1080">
-
-  <div id="cam">
-    <!-- clipe 1 (Kling): a Terra viva -->
-    <video id="v1" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="0" data-duration="3.1" data-track-index="0"></video>
-    <!-- clipe 2 (Kling): a água sai em fios e vira a esfera -->
-    <video id="v2" class="clip cheio" src="clipes/c2.mp4" muted playsinline data-start="2.4" data-duration="4.25" data-playback-rate="1.25" data-track-index="1"></video>
-    <!-- último quadro do clipe 2: segura o fundo durante o zoom (o movimento vem da câmera e da camada em código) -->
-    <img id="v2fim" class="clip cheio" src="clipes/c2-ultimo.png" alt="" data-start="6.6" data-duration="4.2" data-track-index="3" />
-    <!-- a esfera do Kling recortada e sem desfoque: fica nítida enquanto o fundo desfoca -->
-    <img id="v2esf" class="clip cheio" src="clipes/c2-ultimo.png" alt="" style="clip-path: circle(37px at 1350px 539px)" data-start="6.6" data-duration="4.2" data-track-index="4" />
-
-    <!-- camada em código, em coordenadas do mundo (escala certa: 12.742 → 1.385 → 273 km) -->
-    <svg id="mundo" class="cheio" viewBox="0 0 1920 1080" aria-hidden="true">
-      <defs>
-        <radialGradient id="g-agua" cx="38%" cy="34%" r="70%">
-          <stop offset="0%" stop-color="#e0fbff" />
-          <stop offset="22%" stop-color="#7dd3fc" />
-          <stop offset="62%" stop-color="#697B93" />
-          <stop offset="100%" stop-color="#0c2a4a" />
-        </radialGradient>
-        <radialGradient id="g-doce" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="45%" stop-color="#bef264" />
-          <stop offset="100%" stop-color="#15803d" />
-        </radialGradient>
-        <radialGradient id="g-halo" r="50%">
-          <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".55" />
-          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
-        </radialGradient>
-        <filter id="f-blur"><feGaussianBlur stdDeviation="1.2" /></filter>
-      </defs>
-      <!-- régua da Terra -->
-      <g id="regua-terra" opacity="0">
-        <line id="regua-linha" x1="0" y1="0" x2="0" y2="0" stroke="#6C67BD" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        <circle id="regua-a" r="6" fill="#6C67BD" /><circle id="regua-b" r="6" fill="#6C67BD" />
-      </g>
-      <!-- esfera de água em código (tamanho exato) -->
-      <g id="esfera" opacity="0">
-        <circle id="esfera-halo" r="60" fill="url(#g-halo)" />
-        <circle id="esfera-corpo" r="34" fill="url(#g-agua)" opacity=".12" />
-        <circle id="esfera-aro" r="34" fill="none" stroke="#e0fbff" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".9" />
-        <path id="esfera-onda" d="" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity=".55" vector-effect="non-scaling-stroke" />
-        <circle id="esfera-brilho" r="7" fill="#fff" opacity=".3" filter="url(#f-blur)" />
-      </g>
-      <!-- água doce: bolinha dentro -->
-      <g id="doce" opacity="0">
-        <circle id="doce-anel" r="12" fill="none" stroke="#6C67BD" stroke-width="3" vector-effect="non-scaling-stroke" />
-        <circle id="doce-corpo" r="6.7" fill="url(#g-doce)" />
-      </g>
-      <g id="particulas"></g>
-    </svg>
-  </div>
-
-  <!-- fecho: clipe 1 de novo, lento e desfocado, atrás do texto -->
-  <video id="v3" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="10.1" data-duration="2.2" data-media-start="1.0" data-playback-rate="0.7" data-track-index="2"></video>
-
-  <div id="vinheta"></div>
-  <svg id="grao" class="cheio" viewBox="0 0 1960 1120" aria-hidden="true"><filter id="ruido"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1" /></filter><rect width="1960" height="1120" filter="url(#ruido)" /></svg>
-
-  <div id="r-terra" class="rotulo" style="left:1110px; top:390px; font-size:56px">Terra<br><b>12.742 km</b><small>de diâmetro</small></div>
-  <div id="r-agua" class="rotulo" style="left:1290px; top:360px">toda a água<br><b>1.385 km</b></div>
-  <div id="r-agua2" class="rotulo" style="left:1010px; top:250px">toda a água · <b>1.385 km</b><small>oceanos, gelo, rios, subsolo, ar</small></div>
-  <div id="r-doce" class="rotulo" style="left:1010px; top:560px">água doce líquida · <b>273 km</b><br><span class="chip">menos de 1%</span></div>
-
-  <div id="fecho">
-    <h2>Sua pergunta de ciência<br>vira <span>desenho animado</span></h2>
-    <p>grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada</p>
-  </div>
-
-  <div id="fonte">Fonte: USGS</div>
-</div>
-
-<script src="cena.js"></script>
-</body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=1920,height=1080"> <title>Água da Terra · híbrido Kling</title> <script src="assets/gsap.min.js"></script> <style>@font-face{font-family:Sora;src:url("assets/Sora.ttf") format("truetype");font-weight:100 800}@font-face{font-family:Fredoka;src:url("assets/fredoka-latin-700-normal.woff2") format("woff2");font-weight:700}:root{--amarelo:#6C67BD;--preto:#0a0a14;--texto:#f4f1e6;--agua:#697B93;--agua-clara:#a5f3fc}body,html{margin:0;background:#000}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#020308;font-family:Sora,sans-serif;color:var(--texto)}.cheio{position:absolute;inset:0;width:1920px;height:1080px}#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}video.cheio{object-fit:cover}svg.cheio{overflow:visible}.rotulo{position:absolute;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.85);white-space:nowrap;opacity:0}.rotulo small{display:block;font-weight:400;font-size:32px;color:rgba(244,241,230,.82);margin-top:8px;letter-spacing:0}.rotulo b{color:var(--amarelo);font-weight:800}.chip{display:inline-block;font-size:32px;font-weight:700;color:var(--preto);background:var(--amarelo);padding:6px 18px 8px;border-radius:999px;margin-top:14px}#fonte{position:absolute;right:44px;bottom:30px;font-size:32px;color:rgba(244,241,230,.78);text-shadow:0 2px 10px #000;opacity:0}#vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}#grao{position:absolute;inset:-20px;pointer-events:none;opacity:.07;mix-blend-mode:overlay}#fecho{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}#fecho h2{font-size:76px;line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em;max-width:1400px;text-shadow:0 4px 30px rgba(0,0,0,.9)}#fecho h2 span{color:var(--amarelo)}#fecho p{margin:34px 0 0;font-size:44px;font-weight:700;color:var(--preto);background:var(--amarelo);padding:12px 34px 16px;border-radius:999px}#fecho-fundo{opacity:0}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div id="root" data-composition-id="main" data-start="0" data-duration="12.3" data-width="1920" data-height="1080"> <div id="cam"> <video id="v1" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="0" data-duration="3.1" data-track-index="0"></video> <video id="v2" class="clip cheio" src="clipes/c2.mp4" muted playsinline data-start="2.4" data-duration="4.25" data-playback-rate="1.25" data-track-index="1"></video> <img id="v2fim" class="clip cheio" src="clipes/c2-ultimo.png" alt="" data-start="6.6" data-duration="4.2" data-track-index="3"> <img id="v2esf" class="clip cheio" src="clipes/c2-ultimo.png" alt="" style="clip-path:circle(37px at 1350px 539px)" data-start="6.6" data-duration="4.2" data-track-index="4"> <svg id="mundo" class="cheio" viewBox="0 0 1920 1080" aria-hidden="true"> <defs> <radialGradient id="g-agua" cx="38%" cy="34%" r="70%"> <stop offset="0%" stop-color="#e0fbff"/> <stop offset="22%" stop-color="#7dd3fc"/> <stop offset="62%" stop-color="#697B93"/> <stop offset="100%" stop-color="#0c2a4a"/> </radialGradient> <radialGradient id="g-doce" cx="40%" cy="35%" r="70%"> <stop offset="0%" stop-color="#ffffff"/> <stop offset="45%" stop-color="#bef264"/> <stop offset="100%" stop-color="#15803d"/> </radialGradient> <radialGradient id="g-halo" r="50%"> <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".55"/> <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/> </radialGradient> <filter id="f-blur"><feGaussianBlur stdDeviation="1.2"/></filter> </defs> <g id="regua-terra" opacity="0"> <line id="regua-linha" x1="0" y1="0" x2="0" y2="0" stroke="#6C67BD" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/> <circle id="regua-a" r="6" fill="#6C67BD"/><circle id="regua-b" r="6" fill="#6C67BD"/> </g> <g id="esfera" opacity="0"> <circle id="esfera-halo" r="60" fill="url(#g-halo)"/> <circle id="esfera-corpo" r="34" fill="url(#g-agua)" opacity=".12"/> <circle id="esfera-aro" r="34" fill="none" stroke="#e0fbff" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".9"/> <path id="esfera-onda" d="" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity=".55" vector-effect="non-scaling-stroke"/> <circle id="esfera-brilho" r="7" fill="#fff" opacity=".3" filter="url(#f-blur)"/> </g> <g id="doce" opacity="0"> <circle id="doce-anel" r="12" fill="none" stroke="#6C67BD" stroke-width="3" vector-effect="non-scaling-stroke"/> <circle id="doce-corpo" r="6.7" fill="url(#g-doce)"/> </g> <g id="particulas"></g> </svg> </div> <video id="v3" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="10.1" data-duration="2.2" data-media-start="1.0" data-playback-rate="0.7" data-track-index="2"></video> <div id="vinheta"></div> <svg id="grao" class="cheio" viewBox="0 0 1960 1120" aria-hidden="true"><filter id="ruido"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1960" height="1120" filter="url(#ruido)"/></svg> <div id="r-terra" class="rotulo" style="left:1110px;top:390px;font-size:56px">Terra<br><b>12.742 km</b><small>de diâmetro</small></div> <div id="r-agua" class="rotulo" style="left:1290px;top:360px">toda a água<br><b>1.385 km</b></div> <div id="r-agua2" class="rotulo" style="left:1010px;top:250px">toda a água · <b>1.385 km</b><small>oceanos, gelo, rios, subsolo, ar</small></div> <div id="r-doce" class="rotulo" style="left:1010px;top:560px">água doce líquida · <b>273 km</b><br><span class="chip">menos de 1%</span></div> <div id="fecho"> <h2>Sua pergunta de ciência<br>vira <span>desenho animado</span></h2> <p>grátis no https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada</p> </div> <div id="fonte">Fonte: USGS</div> </div> <script src="cena.js"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
