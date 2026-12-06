@@ -4,7 +4,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-📖 **Guia (landing + como começar): https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/**
+📖 **Guia (landing + como começar): https://linnoff88-dev.github.io/arckhe-ciencia-ilustrada/guia/
 
 ## O que é
 
